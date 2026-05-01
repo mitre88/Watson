@@ -237,7 +237,7 @@ def safe_save(path, content, ext='.bak'):
                 tmpfp.write(content)
             else:
                 content(tmpfp)
-    except Exception:
+    except (IOError, OSError):
         try:
             os.unlink(tmpfp.name)
         except (IOError, OSError):
