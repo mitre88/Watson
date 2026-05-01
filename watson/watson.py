@@ -85,7 +85,7 @@ class Watson(object):
                 raise WatsonError(
                     "Invalid JSON file {}: {}".format(filename, e)
                 )
-        except Exception as e:
+        except (IOError, OSError) as e:
             raise WatsonError(
                 "Unexpected error while loading JSON file {}: {}".format(
                     filename, e
